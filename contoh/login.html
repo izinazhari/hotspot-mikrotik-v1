@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Official Public WiFi Portal</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+    <!-- MD5.js for MikroTik CHAP Authentication -->
+    <script src="/md5.js"></script>
+    <!-- JavaScript Files -->
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/mikrotik-auth.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/main.js"></script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-300">
+    <!-- MikroTik Hidden Forms (Based on actual login.html template) -->
+
+    <!-- CHAP Form (used when CHAP is enabled) -->
+    $(if chap-id)
+    <form name="mikrotikSendin" action="$(link-login-only)" method="post" style="display:none">
+        <input type="hidden" name="username" id="mikrotikUsername">
+        <input type="hidden" name="password" id="mikrotikPassword">
+        <input type="hidden" name="dst" value="$(link-orig)">
+        <input type="hidden" name="popup" value="true">
+    </form>
+    $(endif)
+
+    <!-- Regular Login Form (used when CHAP is NOT enabled) -->
+    <form name="mikrotikLogin" action="$(link-login-only)" method="post" style="display:none">
+        <input type="hidden" name="username" id="mikrotikLoginUsername">
+        <input type="hidden" name="password" id="mikrotikLoginPassword">
+        <input type="hidden" name="dst" value="$(link-orig)">
+        <input type="hidden" name="popup" value="true">
+    </form>
+
+    <!-- Top Navigation Bar -->
+    <div
+        class="sticky top-0 z-50 flex items-center bg-white dark:bg-background-dark border-b border-gray-100 dark:border-gray-800 p-4 justify-between">
+        <div class="text-primary flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+            <i class="fas fa-wifi text-lg"></i>
+        </div>
+        <h2
+            class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center font-display">
+            Portal WiFi Resmi</h2>
+        <div class="flex w-10 items-center justify-end">
+            <button
+                class="flex cursor-pointer items-center justify-center rounded-lg h-10 w-10 bg-transparent text-[#111418] dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800">
+                <i class="fas fa-globe text-lg"></i>
+            </button>
+        </div>
+    </div>
+    <main class="pb-10">
+        <!-- Hero Section -->
+        <div class="container mx-auto px-4 py-8 max-w-7xl">
+            <div class="grid lg:grid-cols-2 gap-8 items-center">
+                <div class="relative w-full aspect-[4/3] lg:aspect-[16/10] bg-center bg-no-repeat bg-cover rounded-xl shadow-lg overflow-hidden order-2 lg:order-1"
+                    data-alt="Professional portrait of the City Mayor in front of a government building"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA4xvzlR0439P7JP8CvEZZl2Dbp-n4WFGVBJ3YqGKTBje2A79tWbROT5peQXWltdJd40pM0LyM69Yv7gCOArNGaFYC1mhCEyyxYoX3oDH5lB7lANS4WQMA2GUZW66sQw87dZFi9L_08632wp0qkmmIkMXGGIkGurVTLNWz4f8_e82EX2K-M_xMqc4z06kToarY8sgvorQX9y2Fz4all2sQvpEMzysKwgyx2W2v_wY8H8vDlw-zBR7XbAYYh-IHi_QbtCjBDTT7gGhMX");'>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <p class="text-white/80 text-xs font-semibold uppercase tracking-wider mb-1">Pesan Walikota</p>
+                        <h3 class="text-white text-lg font-bold">"Membangun Masa Depan Digital yang Inklusif"</h3>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4 text-left order-1 lg:order-2">
+                    <h1
+                        class="text-[#111418] dark:text-white text-4xl lg:text-5xl xl:text-6xl font-black leading-tight tracking-tight font-display">
+                        Konektivitas untuk Semua
+                    </h1>
+                    <h2 class="text-[#617589] dark:text-gray-400 text-base lg:text-lg font-normal leading-normal">
+                        Selamat datang di layanan internet publik resmi pemerintah kota. Gunakan secara bijak dan
+                        produktif.
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <!-- Login Area Card -->
+        <div class="container mx-auto px-4 mb-8 max-w-7xl">
+            <div
+                class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl p-6 lg:p-8 border border-gray-100 dark:border-gray-800 max-w-2xl mx-auto">
+                <h3 class="text-[#111418] dark:text-white text-xl lg:text-2xl font-bold mb-6 font-display">Masuk ke
+                    Jaringan</h3>
+                <form id="loginForm" class="space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="flex flex-col">
+                            <p class="text-[#111418] dark:text-gray-300 text-sm font-semibold leading-normal pb-2">
+                                Username
+                                / NIK</p>
+                            <input id="usernameInput" name="username" type="text" autocomplete="username"
+                                class="form-input flex w-full rounded-lg text-[#111418] dark:text-white border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary focus:ring-2 focus:ring-primary/20 h-14 placeholder:text-[#617589] p-[15px] text-base font-normal"
+                                placeholder="Contoh: 3201xxxxxxxxxxxx" value="" required />
+                        </div>
+                        <div class="flex flex-col">
+                            <p class="text-[#111418] dark:text-gray-300 text-sm font-semibold leading-normal pb-2">Kata
+                                Sandi</p>
+                            <div class="flex w-full items-stretch rounded-lg">
+                                <input id="passwordInput" name="password" type="password"
+                                    autocomplete="current-password"
+                                    class="form-input flex w-full rounded-lg rounded-r-none text-[#111418] dark:text-white border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary focus:ring-2 focus:ring-primary/20 h-14 placeholder:text-[#617589] p-[15px] border-r-0 pr-2 text-base font-normal"
+                                    placeholder="Masukkan kata sandi" required />
+                                <button type="button" id="passwordToggle"
+                                    class="text-[#617589] flex border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 items-center justify-center pr-[15px] rounded-r-lg border-l-0 cursor-pointer hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" id="loginButton"
+                            class="w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 bg-primary text-white text-base font-bold leading-normal tracking-wide shadow-lg shadow-primary/20 hover:brightness-105 active:scale-[0.98] transition-all">
+                            <span>Login Sekarang</span>
+                        </button>
+                </form>
+                <div class="flex items-center gap-4 py-2">
+                    <div class="flex-1 h-px bg-gray-200 dark:bg-gray-800"></div>
+                    <span class="text-xs text-gray-400 font-medium">ATAU</span>
+                    <div class="flex-1 h-px bg-gray-200 dark:bg-gray-800"></div>
+                </div>
+                <button type="button" id="trialButton"
+                    class="w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 bg-emerald-500 text-white text-base font-bold leading-normal tracking-wide hover:bg-emerald-600 transition-colors">
+                    <i class="fas fa-bolt mr-2"></i>
+                    <span>Uji Coba Gratis (30 Menit)</span>
+                </button>
+            </div>
+            <p class="mt-4 text-center text-xs text-gray-500">Belum punya akun? <a class="text-primary font-bold"
+                    href="#">Daftar di sini</a></p>
+        </div>
+        </div>
+        <!-- Usage Info Section -->
+        <div class="container mx-auto px-4 mb-8 max-w-7xl">
+            <div
+                class="grid grid-cols-3 gap-4 lg:gap-8 bg-primary/5 dark:bg-primary/10 p-6 lg:p-8 rounded-xl border border-primary/10 max-w-4xl mx-auto">
+                <div class="flex flex-col items-center text-center gap-2 lg:gap-3">
+                    <div class="bg-primary text-white p-3 lg:p-4 rounded-lg">
+                        <i class="fas fa-bolt text-2xl lg:text-3xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] lg:text-xs uppercase font-bold text-gray-500">Kecepatan</p>
+                        <p class="text-sm lg:text-base font-bold text-primary">Up to 100Mbps</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center text-center gap-2 lg:gap-3 border-x border-primary/20">
+                    <div class="bg-primary text-white p-3 lg:p-4 rounded-lg">
+                        <i class="fas fa-clock text-2xl lg:text-3xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] lg:text-xs uppercase font-bold text-gray-500">Durasi</p>
+                        <p class="text-sm lg:text-base font-bold text-primary">2 Jam/Sesi</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center text-center gap-2 lg:gap-3">
+                    <div class="bg-primary text-white p-3 lg:p-4 rounded-lg">
+                        <i class="fas fa-map-location-dot text-2xl lg:text-3xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] lg:text-xs uppercase font-bold text-gray-500">Radius</p>
+                        <p class="text-sm lg:text-base font-bold text-primary">50 Meter</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Public Info Cards -->
+        <div class="container mx-auto px-4 mb-8 max-w-7xl">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-[#111418] dark:text-white text-2xl lg:text-3xl font-bold tracking-tight font-display">
+                    Info Layanan
+                    Publik</h2>
+                <button class="text-primary text-xs lg:text-sm font-bold uppercase tracking-wider hover:underline">Lihat
+                    Semua</button>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
+                <div
+                    class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="h-40 lg:h-48 bg-center bg-cover"
+                        data-alt="Medical scene with vaccine vials and healthcare workers"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAYukvRnwSoZrcdkdU0f2Z7mPaXflaBnXEOSbz-KcS2_QHcd5S7I9PCtjVvb2YAsCoXfaOQylD0WkqsS6hSEd9uO_fQNjaUaJjjorJohWc_rXdBSJWi6YsyglXHD7acntxlWVV0lp8Pl0zFPYdo0qalcLvq7ex2TPih5SHrnpasIWRmhSqiwol8j0R8xyzmMJah-xTs4KZZjYeCwwNTrzYLYK1iIGrnGhIjXUZHWjiXroQjxyF5S1xbH3gr9bb-yuSlgzdcGdgTA9vG");'>
+                    </div>
+                    <div class="p-4 lg:p-5">
+                        <h4 class="font-bold text-[#111418] dark:text-white mb-2 text-base lg:text-lg">Program Vaksinasi
+                        </h4>
+                        <p class="text-sm text-gray-500 line-clamp-2">Dapatkan vaksin booster gratis di Puskesmas
+                            terdekat setiap hari kerja.</p>
+                    </div>
+                </div>
+                <div
+                    class="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="h-40 lg:h-48 bg-center bg-cover"
+                        data-alt="A beautiful modern urban park with children playing"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBFfFaYv_JPla0vIuUzcl_ghhkEFN3GBNtVwX5jer0WhZkC2ZszxSwYn0Y2EWMP9Mzf51SWf8VxRh4oJacSNPfFktrn0379CPFto8CctNyMhkIrz2iYV5vrf0kMRWc33EsITpP8rFEf1zFWEjqJkuFrJDMOYt567Y1Y04pSLlhHs-e3N19WXLyByw8LRCj_shHuPGcpZ1s8dFkoKqShXrzn_7IFqDPYZIkCFKHwsH08NEBjwp5fBs8GzO1T7O0SwuSrRhCYABz5saby");'>
+                    </div>
+                    <div class="p-4 lg:p-5">
+                        <h4 class="font-bold text-[#111418] dark:text-white mb-2 text-base lg:text-lg">Pembangunan Taman
+                        </h4>
+                        <p class="text-sm text-gray-500 line-clamp-2">Fasilitas taman kota baru kini dilengkapi dengan
+                            area bermain anak.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Wise Usage Tips -->
+        <div class="container mx-auto px-4 mb-10 max-w-7xl">
+            <div
+                class="bg-blue-50 dark:bg-blue-900/20 p-6 lg:p-8 rounded-2xl border border-blue-100 dark:border-blue-800/30 max-w-4xl mx-auto">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fas fa-shield text-primary text-3xl"></i>
+                    <h3 class="text-[#111418] dark:text-blue-100 text-xl lg:text-2xl font-bold font-display">Tips
+                        Berinternet Bijak
+                    </h3>
+                </div>
+                <ul class="grid md:grid-cols-2 gap-4 lg:gap-5">
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1.5 size-2 rounded-full bg-primary shrink-0"></div>
+                        <p class="text-sm lg:text-base text-[#111418] dark:text-gray-300">Hindari transaksi perbankan
+                            saat
+                            menggunakan WiFi publik.</p>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1.5 size-2 rounded-full bg-primary shrink-0"></div>
+                        <p class="text-sm lg:text-base text-[#111418] dark:text-gray-300">Pastikan website yang Anda
+                            kunjungi
+                            menggunakan protokol HTTPS.</p>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1.5 size-2 rounded-full bg-primary shrink-0"></div>
+                        <p class="text-sm lg:text-base text-[#111418] dark:text-gray-300">Gunakan antivirus yang
+                            terupdate di
+                            perangkat Anda.</p>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1.5 size-2 rounded-full bg-primary shrink-0"></div>
+                        <p class="text-sm lg:text-base text-[#111418] dark:text-gray-300">Jangan membagikan data pribadi
+                            kepada orang
+                            yang tidak dikenal.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- Footer -->
+        <footer
+            class="px-6 py-10 bg-gray-100 dark:bg-gray-950 border-t border-gray-200 dark:border-gray-900 text-center">
+            <div
+                class="flex justify-center gap-6 mb-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="h-8 w-24 bg-contain bg-no-repeat bg-center"
+                    data-alt="Official logo of Ministry of Communication and Information"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLKsZgUHdOWEZ7q9-R3g1aMn7H6_jQhKGkFxeexVR7jf5scrAEmCfMhRMPbJfE3t78IY_sTQBg_7MskYZr2IenKw8SnGH7sZ4xPAu8ldNpz76BkvyUxIWlZFKrctjXshJNUO9R1uBw7hYxZIx-bG4E9gqqZHsT8ovFhv1RHtJLZ5MAr0Zin0Z43oOl2orJuxWL6_cd5kjE-m7IQx3BdbvArQ7QiDIoBRpimuoWjypJu3cmhbNDKeK2PGxU4klyZ3T00NlLb8B_VM4V");'>
+                </div>
+                <div class="h-8 w-24 bg-contain bg-no-repeat bg-center"
+                    data-alt="Official logo of the Local City Government"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBSmRzYv6KEsapyYn7Q9d8o41PuipNaARIO04NPhazupMvuDTOg_qcFTPbMEUx8osghIRMF-SaaqtlFU-4bpUK2ThNXdLKcTDUb5UZDOFBRjGN9RY4FNI-zAjMpzOGeRto13D1Sf0idliJ09q7qaOOij_rAtFdrEpagQUrxBC77R8P_nrcLjK48vjjnWdjLuYCKl1svJnUf4quLXYzr96Am95CfJQGMGIDrI7glBwNwpqnisK6OhlaailCaJa9hP93gTP1ol3MYGtlK");'>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-6">
+                <a class="text-sm text-gray-500 hover:text-primary transition-colors" href="#">Syarat &amp;
+                    Ketentuan</a>
+                <a class="text-sm text-gray-500 hover:text-primary transition-colors" href="#">Kebijakan Privasi</a>
+                <a class="text-sm text-gray-500 hover:text-primary transition-colors" href="#">Hubungi Kami</a>
+            </div>
+            <p class="text-xs text-gray-400 font-medium leading-relaxed">
+                © <span id="copyrightYear"></span>2026</span> Dinas Komunikasi dan Informatika.<br />Pemerintah Kota.
+                Hak Cipta Dilindungi.
+            </p>
+        </footer>
+    </main>
+</body>
+
+</html>
